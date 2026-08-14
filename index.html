@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alexa Wake-on-LAN</title>
+
+    <meta
+        name="description"
+        content="Projeto de integração entre Alexa, AWS Lambda e Wake-on-LAN para ligar computadores por comando de voz."
+    >
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 80px 20px;
+            text-align: center;
+            background: #111827;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 1.15rem;
+            color: #94a3b8;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            background: #38bdf8;
+            color: #082f49;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 60px 20px;
+        }
+
+        section {
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            padding: 25px;
+            border-radius: 12px;
+            background: #1e293b;
+            border: 1px solid #334155;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        code {
+            background: #020617;
+            padding: 3px 6px;
+            border-radius: 4px;
+        }
+
+        pre {
+            background: #020617;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        footer {
+            padding: 30px 20px;
+            text-align: center;
+            color: #64748b;
+            border-top: 1px solid #1e293b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚡ Alexa Wake-on-LAN</h1>
+
+    <p>
+        Controle o computador por comando de voz usando
+        Amazon Alexa, AWS Lambda e Wake-on-LAN.
+    </p>
+
+    <a
+        class="button"
+        href="https://github.com/rafinharltp/WOLskill"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Ver projeto no GitHub
+    </a>
+</header>
+
+<main>
+
+    <section>
+        <h2>🚀 Sobre o projeto</h2>
+
+        <p>
+            Este projeto integra uma skill Alexa Smart Home com uma função
+            AWS Lambda para permitir que um computador seja acordado
+            remotamente utilizando Wake-on-LAN.
+        </p>
+
+        <p style="margin-top: 15px;">
+            O objetivo é simples: dizer para a Alexa ligar o computador
+            e deixar toda a infraestrutura necessária funcionando na nuvem.
+        </p>
+    </section>
+
+    <section>
+        <h2>🧩 Tecnologias utilizadas</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>🎙️ Amazon Alexa</h3>
+                <p>
+                    Recebe o comando de voz e controla o dispositivo
+                    configurado na Smart Home Skill.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>☁️ AWS Lambda</h3>
+                <p>
+                    Executa o código responsável por integrar a skill
+                    Alexa com a configuração Wake-on-LAN.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>💻 Wake-on-LAN</h3>
+                <p>
+                    Permite acordar o computador através da rede utilizando
+                    seu endereço MAC.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🐙 GitHub</h3>
+                <p>
+                    Armazena o código-fonte e a documentação do projeto.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <h2>🛠️ Como funciona</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>1. Comando</h3>
+                <p>
+                    O usuário pede para a Alexa ligar o computador.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>2. Alexa</h3>
+                <p>
+                    A Alexa identifica o dispositivo configurado
+                    como controlador Wake-on-LAN.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>3. AWS Lambda</h3>
+                <p>
+                    A Lambda fornece à Alexa as informações necessárias,
+                    incluindo o endereço MAC do computador.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>4. Wake-on-LAN</h3>
+                <p>
+                    O computador recebe o pacote mágico e inicia.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <h2>⚙️ Configuração</h2>
+
+        <p>
+            A função Lambda utiliza variáveis de ambiente para identificar
+            o computador:
+        </p>
+
+        <pre><code>Mac = SEU_ENDEREÇO_MAC
+PCname = NOME_DO_COMPUTADOR</code></pre>
+
+        <p style="margin-top: 15px;">
+            Nunca coloque informações pessoais ou credenciais diretamente
+            no código-fonte.
+        </p>
+    </section>
+
+    <section>
+        <h2>📋 Exemplo</h2>
+
+        <p>
+            Depois de configurar a skill e habilitá-la no aplicativo Alexa,
+            o computador pode aparecer como um dispositivo Smart Home.
+        </p>
+
+        <p style="margin-top: 15px;">
+            A partir daí, basta utilizar um comando como:
+        </p>
+
+        <pre><code>"Alexa, ligue o PC Faelzada."</code></pre>
+    </section>
+
+    <section>
+        <h2>🔮 Próximos passos</h2>
+
+        <ul>
+            <li>Adicionar comando para desligar o computador.</li>
+            <li>Melhorar o relatório do estado do PC.</li>
+            <li>Adicionar documentação mais detalhada.</li>
+            <li>Automatizar o deploy da AWS Lambda.</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer>
+    <p>
+        Alexa Wake-on-LAN · Projeto pessoal · 2026
+    </p>
+</footer>
+
+</body>
+</html>
+```
